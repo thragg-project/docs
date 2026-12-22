@@ -1,0 +1,25 @@
+name: Pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: k8s-runners
+    container:
+      image: moby/buildkit:v0.33.0-ubuntu
+    env:
+      BUILDKIT_HOST: tcp://buildkitd.buildkit.svc.cluster.local:1234
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build documentation image
+        run: |
+          buildctl build \
+            --frontend dockerfile.v0 \
+            --local context=. \
+            --local dockerfile=. \
+            --opt filename=Dockerfile

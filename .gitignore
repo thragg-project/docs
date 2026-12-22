@@ -1,0 +1,21 @@
+# Dependencies and generated site
+/node_modules/
+/build/
+/.docusaurus/
+/.cache/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local agent configuration
+.agents/
+.codex/
+.aws/
